@@ -52,7 +52,7 @@ function fmt(ms){const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMon
 function addDays(base,days){ const d=new Date(base); d.setDate(d.getDate()+days); return d.getTime(); }
 function newExpiry(cur,days){ const start=(typeof cur==='number'&&cur>Date.now())?cur:Date.now(); return addDays(start,days); }
 /* Visible versions <-> hidden internal build numbers. ADD ONE LINE PER RELEASE (newest first). The lock below takes a version from this list, so no build number is ever shown. */
-const VERSIONS=[{v:'0.9.1',b:58},{v:'0.9.0',b:57},{v:'التجريبية الأولى',b:55}];
+const VERSIONS=[{v:'0.9.2',b:59},{v:'0.9.1',b:58},{v:'0.9.0',b:57},{v:'التجريبية الأولى',b:55}];
 function vname(x){ if(!x) return '؟'; if(/^\d+\.\d+\.\d+$/.test(x.v||'')) return x.v; const m=VERSIONS.find(k=>k.b===x.build); return m?m.v:'نسخة تجريبية قديمة'; }
 function verTxt(id){ const v=vmap[id]; if(!v||!v.build) return '<span class="bad">النسخة: غير معروفة (نسخة قديمة أو لم يفتح التطبيق بعد التحديث)</span>'; return 'النسخة: <b>'+esc(vname(v))+'</b>'+(v.platform?' · '+esc(v.platform):'')+(v.at&&v.at.toMillis?' · آخر ظهور '+fmt(v.at.toMillis()):''); }
 function noteHtml(id){ const m=meta[id]; if(!m) return ''; let h=''; if(m.note) h+='<div class="note">📝 '+esc(m.note)+'</div>'; const l=(m.log||[]).slice(-1)[0]; if(l) h+='<div class="m">آخر عملية: '+esc(l.t)+' · '+fmt(l.at)+'</div>'; return h; }
